@@ -11,6 +11,9 @@
     "start": "ts-node src/worker.ts",
     "start.watch": "nodemon src/worker.ts",
     "workflow": "ts-node src/client.ts",
+    "email:welcome": "ts-node src/email-client.ts welcome",
+    "email:drip": "ts-node src/email-client.ts drip",
+    "test:smtp": "node test-smtp.js",
     "test": "mocha --exit --require ts-node/register --require source-map-support/register src/mocha/*.test.ts"
   },
   "nodemonConfig": {
@@ -27,12 +30,18 @@
     "@temporalio/client": "^1.11.8",
     "@temporalio/worker": "^1.11.8",
     "@temporalio/workflow": "^1.11.8",
-    "nanoid": "3.x"
+    "dotenv": "^16.6.1",
+    "nanoid": "3.x",
+    "nodemailer": "^6.10.1",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@temporalio/testing": "^1.11.8",
+    "@tsconfig/node22": "^22.0.0",
+    "@types/dotenv": "^8.2.0",
     "@types/mocha": "8.x",
     "@types/node": "^22.9.1",
+    "@types/nodemailer": "^6.4.14",
     "@typescript-eslint/eslint-plugin": "^8.18.0",
     "@typescript-eslint/parser": "^8.18.0",
     "eslint": "^8.57.1",
@@ -42,7 +51,6 @@
     "nodemon": "^3.1.7",
     "prettier": "^3.4.2",
     "ts-node": "^10.9.2",
-    "typescript": "^5.6.3",
-    "@tsconfig/node22": "^22.0.0"
+    "typescript": "^5.6.3"
   }
 }
